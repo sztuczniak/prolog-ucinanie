@@ -1,7 +1,6 @@
 # prolog-ucinanie
 % 1
-*
-klasyfikuj(X, dodatnia):- X >= 0, !. 
+/* klasyfikuj(X, dodatnia):- X >= 0, !. 
 klasyfikuj(X, zero):- X = 0.
 klasyfikuj(X, ujemna):- X=< 0, !.
 
