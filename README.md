@@ -12,8 +12,6 @@ usun_pierwsze(X, [X|T], Wynik) :-
 usun_pierwsze(X, [H|T], [H|Wynik]) :-
     usun_pierwsze(X, T, Wynik).
 
-    W = [b,a,c,a]
-
 % drzewa 1 
 statystyki_drzewa(stala(_),    0, 1).
 statystyki_drzewa(zmienna(_),  0, 1).
@@ -27,9 +25,7 @@ statystyki_poddrzew(L, P, Operatory, Liscie) :-
     statystyki_drzewa(P, OP, LP),
     Operatory is OL + OP + 1,       % +1 = biezacy wezel
     Liscie is LL + LP.
-
-   O = 2, L = 3
-
+    
 % drzewa 2     
     oblicz(stala(N), _, W) :-
     number(N),
@@ -67,7 +63,7 @@ zbierz_poddrzewa(L, P, A0, A) :-
     zbierz_zmienne(L, A0, A1),
     zbierz_zmienne(P, A1, A).
 
-  % Grafy
+% Grafy
 % 1
 stopien_wyjsciowy(W, N) :-
     findall(Cel, krawedz(W, Cel), Cele),
@@ -91,23 +87,40 @@ droga(Wez, Cel, Zakazane, Odwiedzone, Trasa) :-
     \+ member(Nast, Odwiedzone),
     droga(Nast, Cel, Zakazane, [Nast|Odwiedzone], Trasa).
 
-   N = 1
 
-   % 2
+ % 2
    sciezka_bez(Start, Cel, Zakazany, Trasa) :-
     Start \== Zakazany,
     Cel \== Zakazany,
     droga(Start, Cel, [Zakazany], [Start], Odwrocona),
     reverse(Odwrocona, Trasa).
 
-  T = [a,b,d]
+  
 
 % 3 
 sciezka_przez(Start, Cel, Posredni, Trasa) :-
     sciezka_prosta(Start, Cel, Trasa),
     memberchk(Posredni, Trasa).
 
-  T = [a,b,c,d]
+
+
+  % 4
+  najtansza_sciezka(Start, Cel, Trasa, Koszt) :-
+    findall(K-T,
+            sciezka_z_kosztem(Start, Cel, [Start], 0, K, T),
+            Wszystkie),
+    Wszystkie \== [],
+    keysort(Wszystkie, [Koszt-Trasa|_]).
+
+sciezka_z_kosztem(Cel, Cel, Odwiedzone, K, K, Trasa) :-
+    reverse(Odwiedzone, Trasa).
+sciezka_z_kosztem(Wez, Cel, Odwiedzone, K0, K, Trasa) :-
+    Wez \== Cel,
+    krawedz(Wez, Nast, Koszt),
+    \+ member(Nast, Odwiedzone),
+    K1 is K0 + Koszt,
+    sciezka_z_kosztem(Nast, Cel, [Nast|Odwiedzone], K1, K, Trasa).
+
 
   
     
